@@ -4,8 +4,8 @@ extends TileMapLayer
 
 const x_range : int = 20
 const y_range : int = 5
-var alpha : float = 0.2
-var beta : float = 1.0
+var alpha : float = 0.5
+var beta : float = 2.0
 
 func _ready() -> void:
 	pass

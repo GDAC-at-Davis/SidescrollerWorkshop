@@ -21,7 +21,7 @@ var sprite : AnimatedSprite2D = $PlayerSprite
 # ======================================================
 
 func get_lr_input():
-	var direction = Input.get_axis("ui_left", "ui_right")
+	var direction = Input.get_axis("left", "right")
 	return direction
 
 func _process(delta: float) -> void:
@@ -37,7 +37,6 @@ func _physics_process(delta: float) -> void:
 	
 	# we still need to register impulse input
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		pass
 		# set the y component to - jump speed. In Godot, negative is up
 	
 	# this is will handle our movement!
@@ -45,7 +44,7 @@ func _physics_process(delta: float) -> void:
 
 # ======================================================
 # Part 3:
-# Animation dandling
+# Animation handling
 # ======================================================
 
 
@@ -58,14 +57,14 @@ func anim_state():
 		sprite.flip_h = true
 	
 	if velocity.x != 0 and is_on_floor():
-		sprite.play("walk")
+		sprite.play("what?")
 	elif velocity.x == 0 and is_on_floor():
 		sprite.play("idle")
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("what?") and is_on_floor():
 		sprite.play("what?")
 	if velocity.y < 0:
 		sprite.play("what?")
-	if velocity.y >= 0:
+	if velocity.y > 0:
 		sprite.play("what?")
 	
