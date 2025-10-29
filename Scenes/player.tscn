@@ -8,5 +8,6 @@ movement_speed = null
 jump_height = null
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
 
 [node name="Collider" type="CollisionShape2D" parent="."]
