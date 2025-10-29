@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://7x40nul2vub"]
+
+[ext_resource type="TileSet" uid="uid://b8vjp8ufkn0fp" path="res://Assets/Environment/tilemap.tres" id="1_08yc0"]
+[ext_resource type="Script" uid="uid://uh0wvj17m28k" path="res://Scripts/generated_layer.gd" id="1_ok5ak"]
+
+[node name="GeneratedLayer" type="TileMapLayer"]
+tile_set = ExtResource("1_08yc0")
+script = ExtResource("1_ok5ak")

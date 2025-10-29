@@ -1,0 +1,60 @@
+extends CharacterBody2D
+
+# ======================================================
+# Part 1:
+# What are annotations?
+# Neat little tokens that make variable handling easier
+# ======================================================
+
+#@export
+var movement_speed : float
+var jump_height : float
+var gravity : float
+# @onready
+var sprite : AnimatedSprite2D = $PlayerSprite
+
+
+
+# ======================================================
+# Part 2:
+# Input handling and movement
+# ======================================================
+
+func get_lr_input():
+	var direction = Input.get_axis("ui_left", "ui_right")
+	return direction
+
+func _process(delta: float) -> void:
+	anim_state()
+
+func _physics_process(delta: float) -> void:
+	# gravity! move_and_slide handles everything based on velocity, so we need to add gravity manually.
+	velocity.y += gravity * delta
+	
+	# Godot makes movement in CharacterBody2Ds easy
+	# try setting the x component of "velocity" to the product of lr_direction and movement_speed
+	var lr_direction = get_input()
+	
+	# we still need to register impulse input
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		# set the y component to - jump speed. In Godot, negative is up
+	
+	# this is will handle our movement!
+	move_and_slide()
+
+# ======================================================
+# Part 3:
+# Animation dandling
+# ======================================================
+
+
+# by now, we've set up our animations and labeled them something reasonable like "Walk", "JumpStart", etc
+func anim_state():
+	# here we define the conditions that determine hat state our player is in
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		sprite.play("what?")
+	if velocity.y < 0:
+		sprite.play("what?")
+	if velocity.y >= 0:
+		sprite.play("what?")
+	
