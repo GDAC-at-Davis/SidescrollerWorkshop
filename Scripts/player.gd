@@ -57,8 +57,10 @@ func anim_state():
 	elif velocity.x < 0:
 		sprite.flip_h = true
 	
-	if velocity.x != 0:
+	if velocity.x != 0 and is_on_floor():
 		sprite.play("walk")
+	elif velocity.x == 0 and is_on_floor():
+		sprite.play("idle")
 	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		sprite.play("what?")
