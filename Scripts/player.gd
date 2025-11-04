@@ -6,14 +6,10 @@ extends CharacterBody2D
 # Neat little tokens that make variable handling easier
 # ======================================================
 
-#@export
-var movement_speed : float
-var jump_height : float
-var gravity : float
-# @onready
-var sprite : AnimatedSprite2D = $PlayerSprite
-
-
+@export var movement_speed : float
+@export var jump_height : float
+@export var gravity : float
+@onready var sprite : AnimatedSprite2D = $PlayerSprite
 
 # ======================================================
 # Part 2:
@@ -34,11 +30,12 @@ func _physics_process(delta: float) -> void:
 	# Godot makes movement in CharacterBody2Ds easy
 	# try setting the x component of "velocity" to the product of lr_direction and movement_speed
 	var lr_direction = get_lr_input()
+	velocity.x = lr_direction * movement_speed
 	
 	# we still need to register impulse input
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		pass
 		# set the y component to - jump speed. In Godot, negative is up
+		velocity.y = -jump_height
 	
 	# this is will handle our movement!
 	move_and_slide()
@@ -65,14 +62,14 @@ func anim_state():
 		sprite.flip_h = true
 	
 	if velocity.x != 0 and is_on_floor():
-		sprite.play("what?")
+		sprite.play("walk")
 	elif velocity.x == 0 and is_on_floor():
 		sprite.play("idle")
 	
 	if Input.is_action_just_pressed("what?") and is_on_floor():
-		sprite.play("what?")
+		sprite.play("jumpStart")
 	if velocity.y < 0:
-		sprite.play("what?")
+		sprite.play("jump")
 	if velocity.y > 0:
-		sprite.play("what?")
+		sprite.play("jumpFall")
 	

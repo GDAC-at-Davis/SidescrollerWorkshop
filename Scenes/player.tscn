@@ -1,6 +1,97 @@
-[gd_scene load_steps=2 format=3 uid="uid://bel8millynnb3"]
+[gd_scene load_steps=19 format=3 uid="uid://bel8millynnb3"]
 
 [ext_resource type="Script" uid="uid://csdq4owogl7as" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://w3pyv5yimb3x" path="res://Assets/Player/Idle/Idle.png" id="2_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://cafdpdb1fe7aa" path="res://Assets/Player/Jump/Jump.png" id="3_qqcod"]
+[ext_resource type="Texture2D" uid="uid://c3ca1004s2tm6" path="res://Assets/Player/Jump/Jump-fall.png" id="4_igrcy"]
+[ext_resource type="Texture2D" uid="uid://dka4u05dtmw6e" path="res://Assets/Player/Jump/Jump-start.png" id="5_fs7ks"]
+[ext_resource type="Texture2D" uid="uid://bykrmv6snoxn4" path="res://Assets/Player/Jump/Jump-start2.png" id="6_l6n3p"]
+[ext_resource type="Texture2D" uid="uid://jch45mx1e1v8" path="res://Assets/Player/Walk/Walkcycle-1.png" id="7_olqyp"]
+[ext_resource type="Texture2D" uid="uid://bnpwt0fds2cc" path="res://Assets/Player/Walk/Walkcycle-2.png" id="8_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://ckyoeor1q6bew" path="res://Assets/Player/Walk/Walkcycle-3.png" id="9_bi64h"]
+[ext_resource type="Texture2D" uid="uid://dj3oomgsgf5xb" path="res://Assets/Player/Walk/Walkcycle-4.png" id="10_2ijsl"]
+[ext_resource type="Texture2D" uid="uid://crf7ynj3pq8e5" path="res://Assets/Player/Walk/Walkcycle-5.png" id="11_p1odr"]
+[ext_resource type="Texture2D" uid="uid://cxvcl02gujqo0" path="res://Assets/Player/Walk/Walkcycle-6.png" id="12_0gysh"]
+[ext_resource type="Texture2D" uid="uid://ds1sh11qxfu5j" path="res://Assets/Player/Walk/Walkcycle-7.png" id="13_vfarp"]
+[ext_resource type="Texture2D" uid="uid://dd7ct5gykvweq" path="res://Assets/Player/Walk/Walkcycle-8.png" id="14_y6uwr"]
+[ext_resource type="Texture2D" uid="uid://dd6gukw8tsl37" path="res://Assets/Player/Walk/Walkcycle-9.png" id="15_83xs0"]
+[ext_resource type="Texture2D" uid="uid://cejbw45rnao1s" path="res://Assets/Player/Walk/Walkcycle-10.png" id="16_ypfnu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xuaoq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fd4e3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qqcod")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_igrcy")
+}],
+"loop": true,
+"name": &"jumpFall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fs7ks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_l6n3p")
+}],
+"loop": true,
+"name": &"jumpStart",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_olqyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wpjfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bi64h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2ijsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_p1odr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0gysh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vfarp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_y6uwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_83xs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ypfnu")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fd4e3"]
+size = Vector2(72, 84)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_v0iea")
@@ -10,9 +101,13 @@ gravity = 1000.0
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.05, 0.05)
-animation = &""
+sprite_frames = SubResource("SpriteFrames_xuaoq")
+animation = &"walk"
+frame = 4
+frame_progress = 0.028412422
 
 [node name="Collider" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, 4)
+position = Vector2(-1, 5)
+shape = SubResource("RectangleShape2D_fd4e3")
 
 [node name="Camera2D" type="Camera2D" parent="."]
