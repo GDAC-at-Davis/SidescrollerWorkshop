@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 	
 	# we still need to register impulse input
 	if Input.is_action_just_pressed("jump") and is_on_floor():
+		pass
 		# set the y component to - jump speed. In Godot, negative is up
 	
 	# this is will handle our movement!
@@ -44,9 +45,16 @@ func _physics_process(delta: float) -> void:
 
 # ======================================================
 # Part 3:
-# Animation handling
+# Setting up animations
+# I'll show you how to import images into animations and name them
+
+# We're also going to set up a collider
 # ======================================================
 
+# ======================================================
+# Part 4:
+# Animation handling
+# ======================================================
 
 # by now, we've set up our animations and labeled them something reasonable like "Walk", "JumpStart", etc
 func anim_state():

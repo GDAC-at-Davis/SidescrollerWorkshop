@@ -10,7 +10,7 @@ gravity = 1000.0
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.05, 0.05)
-animation = &"walk"
+animation = &""
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 position = Vector2(0.5, 4)
